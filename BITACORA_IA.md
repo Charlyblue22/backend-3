@@ -7,8 +7,8 @@
   2. *(Completar Nombre Integrante 2)*
   3. *(Completar Nombre Integrante 3)*
 - **Repositorio GitHub:** https://github.com/Charlyblue22/backend-3.git
-- **API Backend (Render Docker + PostgreSQL):** *(Pegar URL `https://tu-backend.onrender.com`)*
-- **Frontend SPA (Vercel / Render Static HTTPS):** *(Pegar URL `https://tu-frontend.vercel.app`)*
+- **API Backend (Render Docker + PostgreSQL):** https://biblioteca-api-ti3041.onrender.com
+- **Frontend SPA (Render Static Site HTTPS):** https://backend-3-611n.onrender.com
 
 ---
 

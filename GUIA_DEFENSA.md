@@ -18,7 +18,7 @@
 
 ### Bloque 2 (`2:00 – 4:30`) — Integrante 2: Render.com, PostgreSQL, Dockerfile y Variables de entorno
 - **2:00 – 3:10 (Infraestructura en Render):**
-  1. Mostrar en el navegador `https://tu-backend.onrender.com/api/health/` devolviendo `{"status": "ok", "database": "connected", "engine": "postgresql"}`.
+  1. Mostrar en el navegador `https://biblioteca-api-ti3041.onrender.com/api/health/` devolviendo `{"status": "ok", "database": "connected", "engine": "postgresql"}`.
   2. Mostrar en Render Dashboard los 2 servicios: **Managed PostgreSQL** y **Web Service (Docker)**, y explicar que **no usamos SQLite** en producción.
   3. Mostrar la pestaña **Environment Variables** en Render: `DEBUG=False`, `SECRET_KEY`, `DATABASE_URL` (Internal Database URL), `ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS` y `LOAD_FIXTURES=true`.
 - **3:10 – 4:30 (Código de `Dockerfile`, `entrypoint.sh` y `core/settings.py`):**
@@ -97,7 +97,7 @@
 ### Frontend React y JWT (`frontend/`, `djangorestframework-simplejwt`)
 
 17. **¿Por qué usan `VITE_API_URL` en `frontend/src/services/api.js` y qué pasa si olvidan el `/api` final?**
-    - *Respuesta modelo:* Vite solo inyecta al código del cliente variables con prefijo `VITE_`. En `api.js` leemos `import.meta.env.VITE_API_URL`, quitamos barras finales redundantes y lo pasamos como `baseURL` de Axios. Como los servicios llaman a `/libros/` o `/auth/login/`, `VITE_API_URL` debe incluir `/api` (ej. `https://tu-backend.onrender.com/api`).
+    - *Respuesta modelo:* Vite solo inyecta al código del cliente variables con prefijo `VITE_`. En `api.js` leemos `import.meta.env.VITE_API_URL`, quitamos barras finales redundantes y lo pasamos como `baseURL` de Axios. Como los servicios llaman a `/libros/` o `/auth/login/`, `VITE_API_URL` debe incluir `/api` (ej. `https://biblioteca-api-ti3041.onrender.com/api`).
 
 18. **¿Qué hooks de React utilizaron y para qué sirve cada uno en su SPA?**
     - *Respuesta modelo:* `useState` para manejar datos de formularios, modales, alertas, spinners, filtros y usuario autenticado; `useEffect` para ejecutar llamadas asíncronas iniciales (`/api/health/`, `/api/auth/me/`, carga de tablas y cierre de modales con tecla `Escape`); y `useCallback` para memorizar funciones de carga como `cargarDatos` en las vistas CRUD y evitar re-ejecuciones innecesarias en `useEffect`.
@@ -113,11 +113,11 @@
 ## 3. Lista de Pruebas en Vivo para Ensayar la Demo
 
 ### Pre-chequeo obligatorio (10 minutos antes de defender)
-1. Abre `https://tu-backend.onrender.com/api/health/` en el navegador para despertar la instancia gratuita de Render (evita el *cold start* de ~40s frente al docente).
-2. Abre `https://tu-frontend.vercel.app` (o tu URL de Render Static Site), verifica el badge verde **`API OK (postgresql)`** y abre **DevTools (F12) → pestaña Network** filtrada por `Fetch/XHR`.
+1. Abre `https://biblioteca-api-ti3041.onrender.com/api/health/` en el navegador para despertar la instancia gratuita de Render (evita el *cold start* de ~40s frente al docente).
+2. Abre `https://backend-3-611n.onrender.com` (o tu URL de Render Static Site), verifica el badge verde **`API OK (postgresql)`** y abre **DevTools (F12) → pestaña Network** filtrada por `Fetch/XHR`.
 
 ### 8 Pruebas cronometradas para el ensayo
-1. **Protección JWT sin token (`401`):** En otra pestaña o PowerShell, intenta abrir `https://tu-backend.onrender.com/api/libros/` sin token -> debe devolver HTTP `401` en JSON.
+1. **Protección JWT sin token (`401`):** En otra pestaña o PowerShell, intenta abrir `https://biblioteca-api-ti3041.onrender.com/api/libros/` sin token -> debe devolver HTTP `401` en JSON.
 2. **Registro / Login JWT (`200` + `Bearer`):** En React, inicia sesión (o crea una cuenta en vivo en *Crear cuenta*). Muestra en DevTools el `POST /auth/login/` con `access`/`refresh` y la cabecera `Authorization: Bearer ...` en `GET /api/libros/`.
 3. **Relación N:M (`Autor` ↔ `Libro`):** En **Libros → + Nuevo Libro**, crea un libro marcando **2 coautores** e ingresando un ISBN con guiones (ej. `978-956-99-0001-3`). Verifica que aparece la tarjeta con ambos autores y stock `2/2 disp.`.
 4. **Validación de negocio (`400` ISBN duplicado):** Intenta crear otro libro con el mismo ISBN -> muestra la alerta roja en pantalla con el HTTP `400` del backend.
