@@ -1,0 +1,40 @@
+# Entornos virtuales de Python
+env/
+.venv/
+venv/
+ENV/
+
+# Bytecode y cachés de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Variables de entorno locales con posibles secretos (se mantiene .env.example)
+.env
+.env.*
+!.env.example
+
+# Base de datos SQLite local (prohibido subirla a producción)
+db.sqlite3
+db.sqlite3-journal
+
+# Archivos estáticos recolectados por collectstatic en build/contenedor
+staticfiles/
+
+# Cachés de pruebas, IDEs y sistema operativo
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Frontend React (Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+!frontend/.env.example
+

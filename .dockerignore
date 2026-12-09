@@ -1,0 +1,26 @@
+# Excluir entornos virtuales locales (el contenedor instala desde requirements.txt)
+env/
+.venv/
+venv/
+
+# Excluir archivos de configuración local y secretos
+.env
+.env.*
+!.env.example
+db.sqlite3
+db.sqlite3-journal
+
+# Excluir cachés, estáticos locales y control de versiones
+__pycache__/
+*.py[cod]
+staticfiles/
+.git/
+.gitignore
+.pytest_cache/
+.vscode/
+.idea/
+
+# Excluir código del frontend React y documentación Markdown de la imagen Docker del Backend
+frontend/
+*.md
+

@@ -1,0 +1,21 @@
+# Framework web principal y utilidades ASGI/SQL
+Django==6.1.4
+asgiref==3.13.0
+sqlparse==0.6.1
+
+# API RESTful, autenticación JWT y cabeceras CORS para el frontend desacoplado en React
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+PyJWT==2.15.1
+django-cors-headers==4.9.0
+
+# Configuración por variables de entorno y parseo de DATABASE_URL (PostgreSQL en Render)
+python-dotenv==1.2.4
+dj-database-url==3.1.2
+
+# Driver binario de PostgreSQL (prohibido SQLite en producción)
+psycopg2-binary==2.9.13
+
+# Servidor WSGI de producción y servicio eficiente de archivos estáticos
+gunicorn==27.0.1
+whitenoise==6.12.0

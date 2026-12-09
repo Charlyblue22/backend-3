@@ -1,0 +1,227 @@
+[
+  {
+    "model": "biblio.autor",
+    "pk": 1,
+    "fields": {
+      "nombre": "Isabel",
+      "apellido": "Allende",
+      "nacionalidad": "Chilena",
+      "fecha_nacimiento": "1942-08-02",
+      "biografia": "Escritora chilena reconocida por novelas de realismo mágico y narrativa histórica.",
+      "creado_en": "2026-01-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "biblio.autor",
+    "pk": 2,
+    "fields": {
+      "nombre": "Gabriel",
+      "apellido": "García Márquez",
+      "nacionalidad": "Colombiana",
+      "fecha_nacimiento": "1927-03-06",
+      "biografia": "Novelista y periodista colombiano, Premio Nobel de Literatura en 1982.",
+      "creado_en": "2026-01-10T10:05:00Z"
+    }
+  },
+  {
+    "model": "biblio.autor",
+    "pk": 3,
+    "fields": {
+      "nombre": "Roberto",
+      "apellido": "Bolaño",
+      "nacionalidad": "Chilena",
+      "fecha_nacimiento": "1953-04-28",
+      "biografia": "Escritor y poeta chileno, figura central de la narrativa latinoamericana contemporánea.",
+      "creado_en": "2026-01-10T10:10:00Z"
+    }
+  },
+  {
+    "model": "biblio.autor",
+    "pk": 4,
+    "fields": {
+      "nombre": "Robert C.",
+      "apellido": "Martin",
+      "nacionalidad": "Estadounidense",
+      "fecha_nacimiento": "1952-12-05",
+      "biografia": "Ingeniero de software y autor referente en arquitectura limpia y buenas prácticas.",
+      "creado_en": "2026-01-10T10:15:00Z"
+    }
+  },
+  {
+    "model": "biblio.autor",
+    "pk": 5,
+    "fields": {
+      "nombre": "Andrew",
+      "apellido": "Hunt",
+      "nacionalidad": "Estadounidense",
+      "fecha_nacimiento": "1964-01-01",
+      "biografia": "Programador y coautor de textos clásicos de ingeniería de software pragmática.",
+      "creado_en": "2026-01-10T10:20:00Z"
+    }
+  },
+  {
+    "model": "biblio.libro",
+    "pk": 1,
+    "fields": {
+      "titulo": "La casa de los espíritus",
+      "isbn": "9788401015007",
+      "anio_publicacion": 1982,
+      "editorial": "Plaza & Janés",
+      "genero": "Ficción",
+      "stock_total": 3,
+      "stock_disponible": 2,
+      "autores": [1],
+      "creado_en": "2026-01-11T09:00:00Z"
+    }
+  },
+  {
+    "model": "biblio.libro",
+    "pk": 2,
+    "fields": {
+      "titulo": "Cien años de soledad",
+      "isbn": "9780307474728",
+      "anio_publicacion": 1967,
+      "editorial": "Sudamericana",
+      "genero": "Realismo mágico",
+      "stock_total": 2,
+      "stock_disponible": 2,
+      "autores": [2],
+      "creado_en": "2026-01-11T09:05:00Z"
+    }
+  },
+  {
+    "model": "biblio.libro",
+    "pk": 3,
+    "fields": {
+      "titulo": "Los detectives salvajes",
+      "isbn": "9788433910868",
+      "anio_publicacion": 1998,
+      "editorial": "Anagrama",
+      "genero": "Novela",
+      "stock_total": 1,
+      "stock_disponible": 0,
+      "autores": [3],
+      "creado_en": "2026-01-11T09:10:00Z"
+    }
+  },
+  {
+    "model": "biblio.libro",
+    "pk": 4,
+    "fields": {
+      "titulo": "Clean Code",
+      "isbn": "9780132350884",
+      "anio_publicacion": 2008,
+      "editorial": "Prentice Hall",
+      "genero": "Programación",
+      "stock_total": 4,
+      "stock_disponible": 3,
+      "autores": [4],
+      "creado_en": "2026-01-11T09:15:00Z"
+    }
+  },
+  {
+    "model": "biblio.libro",
+    "pk": 5,
+    "fields": {
+      "titulo": "Paula",
+      "isbn": "9788401385094",
+      "anio_publicacion": 1994,
+      "editorial": "Plaza & Janés",
+      "genero": "Memorias",
+      "stock_total": 3,
+      "stock_disponible": 3,
+      "autores": [1],
+      "creado_en": "2026-01-11T09:20:00Z"
+    }
+  },
+  {
+    "model": "biblio.libro",
+    "pk": 6,
+    "fields": {
+      "titulo": "Clean Craftsmanship y Prácticas Pragmáticas",
+      "isbn": "9780136915713",
+      "anio_publicacion": 2021,
+      "editorial": "Addison-Wesley",
+      "genero": "Programación",
+      "stock_total": 2,
+      "stock_disponible": 2,
+      "autores": [4, 5],
+      "creado_en": "2026-01-11T09:25:00Z"
+    }
+  },
+  {
+    "model": "biblio.prestamo",
+    "pk": 1,
+    "fields": {
+      "libro": 1,
+      "nombre_lector": "Camila Rojas",
+      "email_lector": "camila.rojas@inacapmail.cl",
+      "fecha_prestamo": "2026-12-01",
+      "fecha_devolucion_estimada": "2026-12-15",
+      "fecha_devolucion_real": null,
+      "estado": "PRESTADO",
+      "observaciones": "Préstamo semestral de lectura recomendada.",
+      "creado_en": "2026-12-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "biblio.prestamo",
+    "pk": 2,
+    "fields": {
+      "libro": 2,
+      "nombre_lector": "Matías Pérez",
+      "email_lector": "matias.perez@inacapmail.cl",
+      "fecha_prestamo": "2026-11-10",
+      "fecha_devolucion_estimada": "2026-11-24",
+      "fecha_devolucion_real": "2026-11-22",
+      "estado": "DEVUELTO",
+      "observaciones": "Libro devuelto en buen estado.",
+      "creado_en": "2026-11-10T15:30:00Z"
+    }
+  },
+  {
+    "model": "biblio.prestamo",
+    "pk": 3,
+    "fields": {
+      "libro": 3,
+      "nombre_lector": "Valentina Soto",
+      "email_lector": "valentina.soto@inacapmail.cl",
+      "fecha_prestamo": "2026-11-15",
+      "fecha_devolucion_estimada": "2026-11-30",
+      "fecha_devolucion_real": null,
+      "estado": "ATRASADO",
+      "observaciones": "Único ejemplar actualmente en préstamo vencido.",
+      "creado_en": "2026-11-15T11:20:00Z"
+    }
+  },
+  {
+    "model": "biblio.prestamo",
+    "pk": 4,
+    "fields": {
+      "libro": 4,
+      "nombre_lector": "Diego Fuentes",
+      "email_lector": "diego.fuentes@inacapmail.cl",
+      "fecha_prestamo": "2026-12-03",
+      "fecha_devolucion_estimada": "2026-12-17",
+      "fecha_devolucion_real": null,
+      "estado": "PRESTADO",
+      "observaciones": "Material de apoyo para asignatura Back End.",
+      "creado_en": "2026-12-03T16:45:00Z"
+    }
+  },
+  {
+    "model": "biblio.prestamo",
+    "pk": 5,
+    "fields": {
+      "libro": 5,
+      "nombre_lector": "Fernanda Muñoz",
+      "email_lector": "fernanda.munoz@inacapmail.cl",
+      "fecha_prestamo": "2026-11-01",
+      "fecha_devolucion_estimada": "2026-11-15",
+      "fecha_devolucion_real": "2026-11-14",
+      "estado": "DEVUELTO",
+      "observaciones": "Entregado antes de la fecha límite.",
+      "creado_en": "2026-11-01T10:10:00Z"
+    }
+  }
+]
